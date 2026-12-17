@@ -1,0 +1,59 @@
+# Vesper contrast variant: takes the original Vesper colors and pushes them
+# apart so plain text, control flow and function definitions separate more
+# strongly. Hues stay Vesper's; only lightness is pushed.
+#
+# Reference: default_transparent.toml (on a #101010 background)
+#   normal text   (lavender #a4a0e8)  7.95:1   normal vs control flow   1.60
+#   control flow  (almond   #eccdba) 12.69:1   normal vs function defs  2.39
+#   function defs (white    #ffffff) 19.03:1   control flow vs function 1.50
+#
+# Original vesper.toml (on #101010)
+#   normal text   (white    #ffffff) 19.03:1   normal vs control flow   2.61
+#   control flow  (gray     #a0a0a0)  7.28:1   normal vs function defs  1.51
+#   function defs (beige    #ffc799) 12.58:1   control flow vs function 1.73
+#
+# vesper-contrast (on #101010)
+#   normal text   (warmgray #b0aaa2)  8.26:1   normal vs control flow   1.38
+#   control flow  (gray     #c8c8c8) 11.37:1   normal vs function defs  1.88
+#   function defs (beige    #ffe3cc) 15.50:1   control flow vs function 1.36
+#
+# Python: `def`/`lambda` is captured as @keyword.function and the function
+# name as @function (queries/python/highlights.scm). In vesper both point at
+# "beige", so they are split here into two tones of the same hue:
+#   def           (amber  #ffb066) 10.56:1
+#   function name (beige  #ffe3cc) 15.50:1  -> contrast between them 1.47:1
+# Loops: `for`/`while` (plus `break`/`continue`/`in`) are @keyword.control.repeat
+# and are given the same amber tone as `def`.
+# `return` is @keyword.control.return and also uses that amber tone.
+# Conditionals: `if`/`elif`/`else` (plus `match`/`case`) are
+# @keyword.control.conditional and use the same amber tone as `def`.
+# Numbers (@constant.numeric) use constant_red #C0768E (5.64:1 on #101010).
+# Operators: `>=<` etc. are @operator, set to the midpoint blend between
+# beige #ffe3cc and text white #b0aaa2: #d8c6b7 (11.49:1 on #101010).
+
+inherits = "vesper"
+
+"keyword.function" = { fg = "amber" }
+"keyword.control.repeat" = { fg = "amber" }
+"keyword.control.return" = { fg = "amber" }
+"keyword.control.conditional" = { fg = "amber" }
+"constant.numeric" = { fg = "constant_red" }
+operator = { fg = "operator-mid" }
+
+[palette]
+red = "#ff9a9a"
+constant_red = "#C0768E"
+operator-mid = "#d8c6b7"
+gray = "#c8c8c8"
+# normal text: pulled down from pure white toward the background
+white = "#b0aaa2"
+beige = "#ffe3cc"
+amber = "#ffb066"
+black = "#101010"
+dim-gray = "#6b6b6b"
+dark-gray = "#222222"
+bright-green = "#66ffd6"
+
+cursor = "#c9cac8"
+comment = "#7c7c7c"
+bg-selection = "#757575"
